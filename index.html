@@ -1,6 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Save That Thought</title><style>body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 80px;color:#14201d;background:#fbfdfc}
-h1{font-size:34px;letter-spacing:-.02em;margin:.2em 0}h2{margin-top:2em;border-top:1px solid #dfe8e5;padding-top:1em}a{color:#0f8a72}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px;font-weight:600}nav a{text-decoration:none}
-section[dir=rtl]{text-align:right}li{margin:.35em 0}em{color:#5b6b67}footer{margin-top:60px;color:#5b6b67;font-size:14px}
-.card{background:#fff;border:1px solid #dfe8e5;border-radius:16px;padding:18px 22px;margin:14px 0}@media(prefers-color-scheme:dark){body{background:#0c1412;color:#e6efec}.card{background:#121c19;border-color:#223630}h2{border-color:#223630}em{color:#9fb3ae}a{color:#5fe0c0}}</style></head><body><nav><a href="./">Save That Thought</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><h1>Save That Thought</h1><p>Say it or type it. It is cleaned up and filed into the right folder, with your dates and reminders understood.</p>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p><footer>© 2026 Abdulrahman Mousa</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Save That Thought: say it messy, find it sorted</title>
+<meta name="description" content="An iPhone app for people who think out loud. Tap once, say what's on your mind, and it's written up cleanly and filed in the right folder, with the reminder already set. Works in English and Arabic.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:title" content="Save That Thought">
+<meta property="og:description" content="Say it messy. It's written up and filed in the right folder, with the reminder already set.">
+<meta property="og:image" content="https://abdulrahmanmousa.github.io/save-that-thought-site/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="ar.html">
+<style>
+:root{
+  --bg:#f3f6f4;--bg2:#e8efec;--card:#ffffff;--text:#0f1b18;--dim:#55665f;--line:#d7e2de;
+  --accent:#0f8a72;--accent-ink:#ffffff;--glow:#19c9a3;--deep:#0b2a24;--danger:#b4412f;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0b1210;--bg2:#101a17;--card:#131f1c;--text:#e7f0ed;--dim:#9db1ab;--line:#233631;
+  --accent:#43d9b5;--accent-ink:#04211b;--glow:#19c9a3;--deep:#0b2a24;--danger:#ff8a73;}}
+:root[data-theme=dark]{--bg:#0b1210;--bg2:#101a17;--card:#131f1c;--text:#e7f0ed;--dim:#9db1ab;--line:#233631;--accent:#43d9b5;--accent-ink:#04211b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;color:var(--text)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.top nav{display:flex;gap:18px;font-size:15px}.top nav a{color:var(--dim);text-decoration:none}
+@media(max-width:560px){.top nav a.hide-s{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 56px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:12px}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(38px,6.2vw,64px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 16px}
+.lede{font-size:20px;color:var(--dim);max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:650;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.small{font-size:14px;color:var(--dim)}
+.phone{position:relative;justify-self:center;width:min(330px,80vw)}
+.phone img{width:100%;border-radius:28px;display:block;box-shadow:0 30px 80px -30px rgba(10,60,50,.55),0 8px 24px -12px rgba(0,0,0,.3)}
+.demo{background:var(--deep);color:#e7f0ed;border-radius:28px;padding:36px 28px;margin:0 0 72px;display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
+@media(max-width:760px){.demo{grid-template-columns:1fr;padding:26px 20px}.arrow{transform:rotate(90deg);justify-self:center}}
+.said{font-size:19px;line-height:1.5;color:#b9d3cc;font-style:italic}
+.said b{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6fb9a7;margin-bottom:6px}
+.arrow{font-size:28px;color:var(--glow)}
+.filed{display:flex;flex-direction:column;gap:10px}
+.card-f{background:#16231f;border:1px solid #24413a;border-radius:16px;padding:14px 16px}
+.card-f .where{font-size:13px;font-weight:700;color:#7fe3c9}
+.card-f .what{font-size:16px;margin-top:4px;color:#f1f7f5}
+.card-f .meta{font-size:12px;color:#9db1ab;margin-top:6px}
+section{padding:0 0 72px}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+.sub{color:var(--dim);max-width:40em;margin:0 0 30px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .n{font-weight:800;color:var(--accent);font-size:14px}
+.step h3{margin:6px 0 6px;font-size:19px}.step p{margin:0;color:var(--dim);font-size:16px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots img{height:440px;border-radius:20px;scroll-snap-align:start;flex:none}
+@media(max-width:560px){.shots img{height:360px}}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+.who .step h3{font-size:18px}
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px}
+@media(max-width:640px){.price{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.plan.pro{border-color:var(--accent)}
+.plan .amt{font-size:32px;font-weight:800;letter-spacing:-.02em}.plan .amt span{font-size:15px;font-weight:500;color:var(--dim)}
+.plan ul{padding-left:20px;margin:12px 0 0;color:var(--dim)}.plan li{margin:4px 0}
+.privacy{background:var(--bg2);border-radius:24px;padding:30px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}
+.faq summary{font-weight:650;cursor:pointer;min-height:24px}.faq p{color:var(--dim);margin:10px 0 2px}
+.join{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;max-width:760px}
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ok{display:none;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.err{display:none;color:var(--danger)}
+footer{border-top:1px solid var(--line);padding:28px 0 60px;color:var(--dim);font-size:14px}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Save That Thought</a>
+    <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#pricing">Pricing</a><a href="ar.html" lang="ar">العربية</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="eyebrow" id="eyebrow">For iPhone · Mac coming</span>
+      <h1 id="headline">Say it messy.<br>Find it sorted.</h1>
+      <p class="lede" id="lede">Tap once and say what's on your mind. Save That Thought writes it up cleanly, files it in the right folder, and sets the reminder you mentioned. No typing, no organizing.</p>
+      <div class="cta">
+        <a class="btn primary" id="storeBtn" href="#join" data-cta="cta_waitlist">Get early access</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="small" id="ctaNote">Free to start. Works in English and Arabic.</p>
+    </div>
+    <div class="phone"><img src="img/shot-01.jpg" alt="The Talk screen listening, then filing the spoken note into Work › Product launch" width="550" height="1195"></div>
+  </div>
+
+  <div class="demo" aria-label="Example">
+    <p class="said"><b>What you say</b>"Um, okay, so for the launch I need to send the press kit to Layla tomorrow morning, and uh, ask Omar to review the pricing page before that."</p>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="filed">
+      <div class="card-f"><div class="where">Work › Product launch</div><div class="what"><strong>Press kit for launch</strong><br>☐ Send the press kit to Layla<br>☐ Ask Omar to review the pricing page</div><div class="meta">Tomorrow, 9:00 AM · Reminder set</div></div>
+      <div class="small" style="color:#9db1ab">Your original words are kept with the note, so nothing is ever lost.</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>Three seconds from thought to saved</h2>
+    <p class="sub">Most notes apps ask you to decide where things go. That's exactly the moment ideas get lost. Here you just talk.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tap once, anywhere</h3><p>The app button, a Lock Screen or Control Center button, the Action Button, a widget, or a Siri shortcut. It's listening straight away.</p></div>
+      <div class="step"><div class="n">2</div><h3>Ramble. It's fine.</h3><p>Ums, restarts, changing your mind halfway. It never cuts you off, and it fixes misheard words from context. Tap when you're done.</p></div>
+      <div class="step"><div class="n">3</div><h3>It lands where it belongs</h3><p>Cleaned up, put in the right project folder, with the date, reminder and priority you mentioned. Wrong folder? One tap to move, and it learns.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shots" aria-label="App screenshots">
+      <img src="img/shot-02.jpg" alt="A spoken note filed into Work › Product launch" loading="lazy">
+      <img src="img/shot-03.jpg" alt="Home with Today and folders grouped by category" loading="lazy">
+      <img src="img/shot-04.jpg" alt="Reminders and priority picked up from how you talk" loading="lazy">
+      <img src="img/shot-05.jpg" alt="A note with a checklist, date and priority" loading="lazy">
+      <img src="img/shot-06.jpg" alt="Calendar and Today view" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <h2>Made for minds that move fast</h2>
+    <p class="sub">If you've ever had a great idea in the car and lost it by the time you parked, this is for you.</p>
+    <div class="who">
+      <div class="step"><h3>Busy, scattered brains</h3><p>Brain-dump out loud without deciding where anything goes. Your Today list builds itself. No streaks, no guilt.</p></div>
+      <div class="step"><h3>Founders and people running projects</h3><p>Ideas, follow-ups and to-dos for five projects at once, each one in the right place before your next meeting.</p></div>
+      <div class="step"><h3>Walking, driving, cooking</h3><p>Hands busy, head full. Capture without unlocking a notes app and hunting for the right page.</p></div>
+      <div class="step"><h3>Arabic and English speakers</h3><p>Talk in Arabic or English, in your own dialect. Notes come out clean in the language you spoke, with English names and terms kept as they are.</p></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <h2>Your thoughts stay yours</h2>
+    <p class="sub" style="margin-bottom:10px">Notes live on your phone first. To clean up and file a thought, only that thought is sent to the AI service, and only after you allow it. Our analytics count taps, never words: we couldn't read your notes if we tried. Use on-device dictation and turn AI off, and nothing leaves your phone.</p>
+    <a href="privacy.html">Read the privacy policy</a>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="sub">Capturing a thought is free forever. Pro is for people who use it all day.</p>
+    <div class="price">
+      <div class="plan"><div>Free</div><div class="amt">$0</div><ul><li>Unlimited typed and voice capture</li><li>50 automatically filed thoughts a month</li><li>Today, calendar, reminders, widgets</li><li>Arabic and English</li></ul></div>
+      <div class="plan pro"><div>Pro <span class="small">(launching soon)</span></div><div class="amt" id="proPrice">$5.99<span> / month</span></div><div class="small" id="proYear">or $39.99 a year · founding members $29.99 for the first year</div><ul><li>Every thought filed automatically</li><li>iPhone and Mac in sync</li><li>Priority access to new capture features</li><li>Prices may change before launch; the founding price is locked in for the list</li></ul></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>How is this different from Apple Notes or voice memos?</summary><p>Voice memos pile up as audio you never listen to again, and Apple Notes puts everything in one long list. Here every thought is written up and filed into your own folders the moment you say it, with reminders set from what you said.</p></details>
+    <details><summary>Does it work in Arabic?</summary><p>Yes. Speak Arabic (Egyptian, Gulf or any dialect) or English, and the note is written in the language you spoke, with English product names and terms kept in English. The whole app is available in Arabic too.</p></details>
+    <details><summary>What if it files something in the wrong place?</summary><p>One tap moves it, and the app remembers your correction for next time. Your original words are always kept with the note, so nothing is ever lost.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. You can capture and organize without one. Sign in with Apple only if you want sync and cloud filing.</p></details>
+    <details><summary>Is there an Android version?</summary><p>Not yet. Join the list below and choose Android: we'll build it once enough people ask.</p></details>
+    <details><summary>Who makes it?</summary><p>One independent developer who kept losing ideas between meetings. No investors, no ads, no selling your data.</p></details>
+  </section>
+
+  <section id="join">
+    <div class="join">
+      <h2>Get early access</h2>
+      <p class="sub" style="margin-bottom:18px">Join the beta and get a founding price on Pro. We'll email you once at launch and when your platform is ready. Nothing else.</p>
+      <form id="form" novalidate>
+        <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <div class="row">
+          <label>I want it on<select name="interest"><option value="iphone">iPhone</option><option value="beta">iPhone beta (TestFlight)</option><option value="mac">Mac</option><option value="android">Android</option></select></label>
+          <label>Which sounds most like you?<select name="segment"><option value="">Choose (optional)</option><option value="adhd">My brain is busy / ADHD</option><option value="founder">Founder or freelancer</option><option value="work">I manage work or a team</option><option value="student">Student</option><option value="creator">Writer or creator</option><option value="arabic">I speak Arabic and English</option><option value="other">Something else</option></select></label>
+        </div>
+        <label>Where do your ideas get lost today? <span class="small">(optional)</span><textarea name="note" rows="2" maxlength="500" placeholder="e.g. voice memos I never listen to"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn primary" type="submit">Join the list</button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="ok" id="ok" role="status">You're on the list. Thank you! One small favor: reply to the welcome email and tell us where your ideas get lost. Every reply is read by the person building this.</p>
+        <p class="small">We store your email and answers only to contact you about Save That Thought. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ar.html" lang="ar">العربية</a></nav>
+    © 2026 Save That Thought.
+  </footer>
+</div>
+<script src="site.js" defer></script>
+</body>
+</html>

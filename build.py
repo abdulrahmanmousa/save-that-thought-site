@@ -57,5 +57,4 @@ page('Save That Thought Support','''<h1>Support / الدعم</h1>
 <div class="card"><strong>كيف أنسخ ملاحظاتي احتياطيًا؟</strong><br>الإعدادات ← نسخ احتياطي لكل شيء، ومن المكان نفسه يمكنك الاستعادة.</div>
 <div class="card"><strong>كيف ألغي اشتراك Pro؟</strong><br>تُدار الاشتراكات من Apple: الإعدادات ← Apple ID ← الاشتراكات.</div>
 <div class="card"><strong>لم يلتقط الصوت كلامي.</strong><br>اسمح بالميكروفون والتعرّف على الكلام من إعدادات iOS ثم اضغط «تحدّث» مجددًا. يمكنك الكتابة دائمًا.</div></section>''','support.html')
-page('Save That Thought','''<h1>Save That Thought</h1><p>Say it or type it. It is cleaned up and filed into the right folder, with your dates and reminders understood.</p>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>''','index.html')
+# index.html and ar.html are the hand-written landing pages; this script only builds the legal and support pages.
