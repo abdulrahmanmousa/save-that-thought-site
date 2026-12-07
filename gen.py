@@ -4,6 +4,7 @@ Set APP_STORE_URL once the iPhone app is public: every "Get early access" button
 import os, html
 
 APP_STORE_URL = ''  # e.g. 'https://apps.apple.com/app/id0000000000'
+WEB_APP_URL = 'https://abdulrahmanmousa.github.io/save-that-thought-site/app/'
 SUPPORT_EMAIL = 'abdomousa20102011@gmail.com'
 
 def ic(path, extra=''):
@@ -41,7 +42,7 @@ T = {
   dir='ltr', other='ar', other_label='العربية', prefix='', home='./', img='img/v2/', root='',
   title='Save That Thought: say it messy, find it sorted',
   desc='Voice notes that file themselves. Say what is on your mind and Save That Thought writes it up, puts it in the right folder and sets the reminder. iPhone and Mac.',
-  nav=['Features','Pricing','Download','Support'], cta='Get early access', cta_store='Download on the App Store',
+  nav=['Features','Pricing','Download','Web app','Support'], web_btn='Open the web app', cta='Get early access', cta_store='Download on the App Store',
   pill_tag='New', pill='iPhone app now in App Review',
   h1='Say it messy.<br>Find it sorted.',
   lede="Tap once and say what's on your mind. Save That Thought writes it up cleanly, files it in the right folder and sets the reminder you mentioned. No typing, no organizing.",
@@ -73,7 +74,7 @@ T = {
   plat_eyebrow='Everywhere you think', plat_h='iPhone first. Then everywhere.', plat_sub='Join the list for the platforms you use and we will tell you the day each one is ready.',
   plats=[('phone','iPhone','In App Review','Voice capture, widgets, Control Center and Siri shortcuts.','soon'),
          ('laptop','Mac','Coming soon','A native Mac app with a keyboard shortcut, Markdown editor and calendar.','soon'),
-         ('globe','Web','Planned','Your notes in any browser, synced with your iPhone and Mac.',''),
+         ('globe','Web','Open now','Your notes in any browser. Talk or type, and sign in to sync with your iPhone.','soon'),
          ('android','Android','Tell us','Not started yet. Join the list so we know you want it.','')],
   plat_btn='Join the list',
   priv_eyebrow='Privacy', priv_h='Your thoughts are yours.', priv_sub='A notes app only works if you trust it with everything. So the rules are simple.',
@@ -117,7 +118,7 @@ T = {
   dir='rtl', other='en', other_label='English', prefix='ar/', home='./', img='../img/v2/', root='../',
   title='احفظ الفكرة: قلها كما تأتي، وتجدها مرتّبة',
   desc='ملاحظات صوتية ترتّب نفسها. قل ما في بالك، فيكتبه التطبيق بوضوح ويضعه في المجلد الصحيح ويضبط التذكير. للآيفون والماك.',
-  nav=['المزايا','الأسعار','التحميل','الدعم'], cta='احصل على وصول مبكر', cta_store='حمّله من App Store',
+  nav=['المزايا','الأسعار','التحميل','تطبيق الويب','الدعم'], web_btn='افتح تطبيق الويب', cta='احصل على وصول مبكر', cta_store='حمّله من App Store',
   pill_tag='جديد', pill='تطبيق الآيفون قيد مراجعة Apple الآن',
   h1='قلها كما تأتي.<br>تجدها مرتّبة.',
   lede='اضغط مرة وقل ما في بالك. يكتبها التطبيق بشكل نظيف، ويضعها في المجلد الصحيح، ويضبط التذكير الذي ذكرته. بلا كتابة ولا ترتيب.',
@@ -149,7 +150,7 @@ T = {
   plat_eyebrow='أينما تفكر', plat_h='الآيفون أولًا. ثم كل مكان.', plat_sub='انضم للقائمة واختر أجهزتك، وسنخبرك يوم يجهز كل منها.',
   plats=[('phone','آيفون','قيد المراجعة','تسجيل بالصوت، ودجت، مركز التحكم واختصارات Siri.','soon'),
          ('laptop','ماك','قريبًا','تطبيق ماك أصلي باختصار لوحة مفاتيح ومحرر Markdown وتقويم.','soon'),
-         ('globe','الويب','مخطط له','ملاحظاتك في أي متصفح، متزامنة مع الآيفون والماك.',''),
+         ('globe','الويب','متاح الآن','ملاحظاتك في أي متصفح. تحدّث أو اكتب، وسجّل الدخول لتتزامن مع الآيفون.','soon'),
          ('android','أندرويد','أخبرنا','لم نبدأ بعد. انضم للقائمة لنعرف أنك تريده.','')],
   plat_btn='انضم للقائمة',
   priv_eyebrow='الخصوصية', priv_h='أفكارك ملكك.', priv_sub='تطبيق الملاحظات لا ينجح إلا إذا وثقت به في كل شيء. لذلك القواعد بسيطة.',
@@ -202,8 +203,15 @@ def media(m, L):
     if m == 'habits': return '<div class="media g2">' + mac('crop_habits_ar' if ar else 'crop_habits', 'Habits on Mac with streaks and a monthly view', 'solo') + '</div>'
     if m == 'arabic': return '<div class="media g1"><div class="two">' + ph('ar_home', 'The app in Arabic') + ph('ar_folder', 'An Arabic folder') + '</div></div>'
 
+def plat_btn(L, k, join='download.html#join'):
+    if k == 'globe':
+        return f'<a class="btn btn-primary btn-sm" href="{WEB_APP_URL}" data-cta="cta_webapp">{L["web_btn"]}</a>'
+    if APP_STORE_URL and k == 'phone':
+        return f'<a class="btn btn-primary btn-sm" href="{APP_STORE_URL}" data-cta="cta_store">{L["cta_store"]}</a>'
+    return f'<a class="btn btn-ghost btn-sm" href="{join}" data-cta="cta_waitlist">{L["plat_btn"]}</a>'
+
 def nav(L, page):
-    pre = L['root']; links = ['./#features', 'pricing.html', 'download.html', pre + 'support.html']
+    pre = L['root']; links = ['./#features', 'pricing.html', 'download.html', WEB_APP_URL, pre + 'support.html']
     cur = {'pricing': 1, 'download': 2}.get(page, -1)
     other_href = ('ar/' if L['dir'] == 'ltr' else '../') + ({'pricing': 'pricing.html', 'download': 'download.html'}.get(page, ''))
     a = ''.join(f'<a href="{h}"{" aria-current=page" if k == cur else ""}>{t}</a>' for k, (t, h) in enumerate(zip(L['nav'], links)))
@@ -264,7 +272,7 @@ def home(L):
     for n, f in enumerate(L['f']):
         feats += f'''<div class="feature{' flip' if n % 2 else ''} reveal"><div><span class="eyebrow">{f['e']}</span><h2>{f['h']}</h2><p class="sub">{f['p']}</p><ul class="ticks">{''.join(f'<li>{x}</li>' for x in f['t'])}</ul></div>{media(f['m'], L)}</div>'''
     grid = ''.join(f'<div class="card reveal"><div class="ic">{I[k]}</div><h3>{h}</h3><p>{p}</p></div>' for k, h, p in L['grid'])
-    plats = ''.join(f'<div class="plat reveal">{I[k]}<h3>{h}</h3><span class="status {c}">{s}</span><p>{p}</p><a class="btn btn-ghost btn-sm" href="download.html#join" data-cta="cta_waitlist">{L["plat_btn"]}</a></div>' for k, h, s, p, c in L['plats'])
+    plats = ''.join(f'<div class="plat reveal">{I[k]}<h3>{h}</h3><span class="status {c}">{s}</span><p>{p}</p>' + plat_btn(L, k) + '</div>' for k, h, s, p, c in L['plats'])
     priv = ''.join(f'<div class="card reveal"><div class="ic">{I[k]}</div><h3>{h}</h3><p>{p}</p></div>' for k, h, p in L['priv'])
     return head(L, L['title'], L['desc'], L['prefix']) + nav(L, 'home') + f'''
 <main>
@@ -310,7 +318,7 @@ def pricing(L):
 </main>''' + footer(L) + tail(L)
 
 def download(L):
-    plats = ''.join(f'<div class="plat">{I[k]}<h3>{h}</h3><span class="status {c}">{s}</span><p>{p}</p>' + (f'<a class="btn btn-primary btn-sm" href="{APP_STORE_URL}" data-cta="cta_store">{L["cta_store"]}</a>' if (APP_STORE_URL and k == 'phone') else f'<a class="btn btn-ghost btn-sm" href="#join" data-cta="cta_waitlist">{L["plat_btn"]}</a>') + '</div>' for k, h, s, p, c in L['plats'])
+    plats = ''.join(f'<div class="plat">{I[k]}<h3>{h}</h3><span class="status {c}">{s}</span><p>{p}</p>' + plat_btn(L, k, '#join') + '</div>' for k, h, s, p, c in L['plats'])
     return head(L, L['dl_title'], L['desc'], L['prefix'] + 'download.html') + nav(L, 'download') + f'''
 <main><div class="phero"><div class="wrap"><h1>{L['dl_h']}</h1><p class="sub">{L['dl_sub']}</p></div></div>
 <section style="padding-top:40px"><div class="wrap"><div class="platforms">{plats}</div></div></section>
