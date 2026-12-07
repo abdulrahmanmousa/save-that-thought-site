@@ -29,14 +29,12 @@ def md(text):
         if not ln.strip(): close(); continue
         close(); out.append(f'<p>{inline(ln)}</p>')
     close(); return '\n'.join(out)+'</section>'
-CSS='''body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 80px;color:#14201d;background:#fbfdfc}
-h1{font-size:34px;letter-spacing:-.02em;margin:.2em 0}h2{margin-top:2em;border-top:1px solid #dfe8e5;padding-top:1em}a{color:#0f8a72}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px;font-weight:600}nav a{text-decoration:none}
-section[dir=rtl]{text-align:right}li{margin:.35em 0}em{color:#5b6b67}footer{margin-top:60px;color:#5b6b67;font-size:14px}
-.card{background:#fff;border:1px solid #dfe8e5;border-radius:16px;padding:18px 22px;margin:14px 0}@media(prefers-color-scheme:dark){body{background:#0c1412;color:#e6efec}.card{background:#121c19;border-color:#223630}h2{border-color:#223630}em{color:#9fb3ae}a{color:#5fe0c0}}'''
+import gen
+L = gen.T['en']
 def page(title,body,fn):
-    nav='<nav><a href="./">Save That Thought</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>'
-    open(fn,'w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{CSS}</style></head><body>{nav}{body}<footer>© 2026 Abdulrahman Mousa</footer></body></html>')
+    # Same header, footer and stylesheet as the marketing pages (gen.py).
+    out = gen.head(L, title, gen.T['en']['desc'], fn) + gen.nav(L, 'doc') + f'<main class="doc">{body}</main>' + gen.footer(L) + gen.tail(L)
+    open(fn,'w').write(out)
 priv=open(sys.argv[1]).read(); terms=open(sys.argv[2]).read()
 def strip_fm(t): return re.sub(r'^---\ntitle:.*?\n---\n','',t,flags=re.S)
 b=md(strip_fm(priv)); b=b.replace('</section>','',1) if b.startswith('</section>') else b

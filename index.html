@@ -1,206 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Save That Thought: say it messy, find it sorted</title>
-<meta name="description" content="An iPhone app for people who think out loud. Tap once, say what's on your mind, and it's written up cleanly and filed in the right folder, with the reminder already set. Works in English and Arabic.">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
-<meta property="og:title" content="Save That Thought">
-<meta property="og:description" content="Say it messy. It's written up and filed in the right folder, with the reminder already set.">
-<meta property="og:image" content="https://abdulrahmanmousa.github.io/save-that-thought-site/img/og.jpg">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ar" href="ar.html">
-<style>
-:root{
-  --bg:#f3f6f4;--bg2:#e8efec;--card:#ffffff;--text:#0f1b18;--dim:#55665f;--line:#d7e2de;
-  --accent:#0f8a72;--accent-ink:#ffffff;--glow:#19c9a3;--deep:#0b2a24;--danger:#b4412f;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#0b1210;--bg2:#101a17;--card:#131f1c;--text:#e7f0ed;--dim:#9db1ab;--line:#233631;
-  --accent:#43d9b5;--accent-ink:#04211b;--glow:#19c9a3;--deep:#0b2a24;--danger:#ff8a73;}}
-:root[data-theme=dark]{--bg:#0b1210;--bg2:#101a17;--card:#131f1c;--text:#e7f0ed;--dim:#9db1ab;--line:#233631;--accent:#43d9b5;--accent-ink:#04211b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;color:var(--text)}
-.brand img{width:32px;height:32px;border-radius:8px}
-.top nav{display:flex;gap:18px;font-size:15px}.top nav a{color:var(--dim);text-decoration:none}
-@media(max-width:560px){.top nav a.hide-s{display:none}}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:36px 0 56px}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:12px}}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 10px;border-radius:99px}
-h1{font-size:clamp(38px,6.2vw,64px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 16px}
-.lede{font-size:20px;color:var(--dim);max-width:34em;margin:0 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:650;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;text-decoration:none;min-height:48px}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
-.small{font-size:14px;color:var(--dim)}
-.phone{position:relative;justify-self:center;width:min(330px,80vw)}
-.phone img{width:100%;border-radius:28px;display:block;box-shadow:0 30px 80px -30px rgba(10,60,50,.55),0 8px 24px -12px rgba(0,0,0,.3)}
-.demo{background:var(--deep);color:#e7f0ed;border-radius:28px;padding:36px 28px;margin:0 0 72px;display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
-@media(max-width:760px){.demo{grid-template-columns:1fr;padding:26px 20px}.arrow{transform:rotate(90deg);justify-self:center}}
-.said{font-size:19px;line-height:1.5;color:#b9d3cc;font-style:italic}
-.said b{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6fb9a7;margin-bottom:6px}
-.arrow{font-size:28px;color:var(--glow)}
-.filed{display:flex;flex-direction:column;gap:10px}
-.card-f{background:#16231f;border:1px solid #24413a;border-radius:16px;padding:14px 16px}
-.card-f .where{font-size:13px;font-weight:700;color:#7fe3c9}
-.card-f .what{font-size:16px;margin-top:4px;color:#f1f7f5}
-.card-f .meta{font-size:12px;color:#9db1ab;margin-top:6px}
-section{padding:0 0 72px}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
-.sub{color:var(--dim);max-width:40em;margin:0 0 30px;font-size:18px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-.step .n{font-weight:800;color:var(--accent);font-size:14px}
-.step h3{margin:6px 0 6px;font-size:19px}.step p{margin:0;color:var(--dim);font-size:16px}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.shots img{height:440px;border-radius:20px;scroll-snap-align:start;flex:none}
-@media(max-width:560px){.shots img{height:360px}}
-.who{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:760px){.who{grid-template-columns:1fr}}
-.who .step h3{font-size:18px}
-.price{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px}
-@media(max-width:640px){.price{grid-template-columns:1fr}}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.plan.pro{border-color:var(--accent)}
-.plan .amt{font-size:32px;font-weight:800;letter-spacing:-.02em}.plan .amt span{font-size:15px;font-weight:500;color:var(--dim)}
-.plan ul{padding-left:20px;margin:12px 0 0;color:var(--dim)}.plan li{margin:4px 0}
-.privacy{background:var(--bg2);border-radius:24px;padding:30px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px}
-.faq summary{font-weight:650;cursor:pointer;min-height:24px}.faq p{color:var(--dim);margin:10px 0 2px}
-.join{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;max-width:760px}
-form{display:grid;gap:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
-label{font-size:14px;font-weight:600;display:grid;gap:6px}
-input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ok{display:none;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.err{display:none;color:var(--danger)}
-footer{border-top:1px solid var(--line);padding:28px 0 60px;color:var(--dim);font-size:14px}
-footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">Save That Thought</a>
-    <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#pricing">Pricing</a><a href="ar.html" lang="ar">العربية</a></nav>
-  </header>
-
-  <div class="hero">
-    <div>
-      <span class="eyebrow" id="eyebrow">For iPhone · Mac coming</span>
-      <h1 id="headline">Say it messy.<br>Find it sorted.</h1>
-      <p class="lede" id="lede">Tap once and say what's on your mind. Save That Thought writes it up cleanly, files it in the right folder, and sets the reminder you mentioned. No typing, no organizing.</p>
-      <div class="cta">
-        <a class="btn primary" id="storeBtn" href="#join" data-cta="cta_waitlist">Get early access</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <p class="small" id="ctaNote">Free to start. Works in English and Arabic.</p>
-    </div>
-    <div class="phone"><img src="img/shot-01.jpg" alt="The Talk screen listening, then filing the spoken note into Work › Product launch" width="550" height="1195"></div>
-  </div>
-
-  <div class="demo" aria-label="Example">
-    <p class="said"><b>What you say</b>"Um, okay, so for the launch I need to send the press kit to Layla tomorrow morning, and uh, ask Omar to review the pricing page before that."</p>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="filed">
-      <div class="card-f"><div class="where">Work › Product launch</div><div class="what"><strong>Press kit for launch</strong><br>☐ Send the press kit to Layla<br>☐ Ask Omar to review the pricing page</div><div class="meta">Tomorrow, 9:00 AM · Reminder set</div></div>
-      <div class="small" style="color:#9db1ab">Your original words are kept with the note, so nothing is ever lost.</div>
-    </div>
-  </div>
-
-  <section id="how">
-    <h2>Three seconds from thought to saved</h2>
-    <p class="sub">Most notes apps ask you to decide where things go. That's exactly the moment ideas get lost. Here you just talk.</p>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Tap once, anywhere</h3><p>The app button, a Lock Screen or Control Center button, the Action Button, a widget, or a Siri shortcut. It's listening straight away.</p></div>
-      <div class="step"><div class="n">2</div><h3>Ramble. It's fine.</h3><p>Ums, restarts, changing your mind halfway. It never cuts you off, and it fixes misheard words from context. Tap when you're done.</p></div>
-      <div class="step"><div class="n">3</div><h3>It lands where it belongs</h3><p>Cleaned up, put in the right project folder, with the date, reminder and priority you mentioned. Wrong folder? One tap to move, and it learns.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="shots" aria-label="App screenshots">
-      <img src="img/shot-02.jpg" alt="A spoken note filed into Work › Product launch" loading="lazy">
-      <img src="img/shot-03.jpg" alt="Home with Today and folders grouped by category" loading="lazy">
-      <img src="img/shot-04.jpg" alt="Reminders and priority picked up from how you talk" loading="lazy">
-      <img src="img/shot-05.jpg" alt="A note with a checklist, date and priority" loading="lazy">
-      <img src="img/shot-06.jpg" alt="Calendar and Today view" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <h2>Made for minds that move fast</h2>
-    <p class="sub">If you've ever had a great idea in the car and lost it by the time you parked, this is for you.</p>
-    <div class="who">
-      <div class="step"><h3>Busy, scattered brains</h3><p>Brain-dump out loud without deciding where anything goes. Your Today list builds itself. No streaks, no guilt.</p></div>
-      <div class="step"><h3>Founders and people running projects</h3><p>Ideas, follow-ups and to-dos for five projects at once, each one in the right place before your next meeting.</p></div>
-      <div class="step"><h3>Walking, driving, cooking</h3><p>Hands busy, head full. Capture without unlocking a notes app and hunting for the right page.</p></div>
-      <div class="step"><h3>Arabic and English speakers</h3><p>Talk in Arabic or English, in your own dialect. Notes come out clean in the language you spoke, with English names and terms kept as they are.</p></div>
-    </div>
-  </section>
-
-  <section class="privacy">
-    <h2>Your thoughts stay yours</h2>
-    <p class="sub" style="margin-bottom:10px">Notes live on your phone first. To clean up and file a thought, only that thought is sent to the AI service, and only after you allow it. Our analytics count taps, never words: we couldn't read your notes if we tried. Use on-device dictation and turn AI off, and nothing leaves your phone.</p>
-    <a href="privacy.html">Read the privacy policy</a>
-  </section>
-
-  <section id="pricing">
-    <h2>Pricing</h2>
-    <p class="sub">Capturing a thought is free forever. Pro is for people who use it all day.</p>
-    <div class="price">
-      <div class="plan"><div>Free</div><div class="amt">$0</div><ul><li>Unlimited typed and voice capture</li><li>50 automatically filed thoughts a month</li><li>Today, calendar, reminders, widgets</li><li>Arabic and English</li></ul></div>
-      <div class="plan pro"><div>Pro <span class="small">(launching soon)</span></div><div class="amt" id="proPrice">$5.99<span> / month</span></div><div class="small" id="proYear">or $39.99 a year · founding members $29.99 for the first year</div><ul><li>Every thought filed automatically</li><li>iPhone and Mac in sync</li><li>Priority access to new capture features</li><li>Prices may change before launch; the founding price is locked in for the list</li></ul></div>
-    </div>
-  </section>
-
-  <section class="faq" id="faq">
-    <h2>Questions</h2>
-    <details><summary>How is this different from Apple Notes or voice memos?</summary><p>Voice memos pile up as audio you never listen to again, and Apple Notes puts everything in one long list. Here every thought is written up and filed into your own folders the moment you say it, with reminders set from what you said.</p></details>
-    <details><summary>Does it work in Arabic?</summary><p>Yes. Speak Arabic (Egyptian, Gulf or any dialect) or English, and the note is written in the language you spoke, with English product names and terms kept in English. The whole app is available in Arabic too.</p></details>
-    <details><summary>What if it files something in the wrong place?</summary><p>One tap moves it, and the app remembers your correction for next time. Your original words are always kept with the note, so nothing is ever lost.</p></details>
-    <details><summary>Do I need an account?</summary><p>No. You can capture and organize without one. Sign in with Apple only if you want sync and cloud filing.</p></details>
-    <details><summary>Is there an Android version?</summary><p>Not yet. Join the list below and choose Android: we'll build it once enough people ask.</p></details>
-    <details><summary>Who makes it?</summary><p>One independent developer who kept losing ideas between meetings. No investors, no ads, no selling your data.</p></details>
-  </section>
-
-  <section id="join">
-    <div class="join">
-      <h2>Get early access</h2>
-      <p class="sub" style="margin-bottom:18px">Join the beta and get a founding price on Pro. We'll email you once at launch and when your platform is ready. Nothing else.</p>
-      <form id="form" novalidate>
-        <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
-        <div class="row">
-          <label>I want it on<select name="interest"><option value="iphone">iPhone</option><option value="beta">iPhone beta (TestFlight)</option><option value="mac">Mac</option><option value="android">Android</option></select></label>
-          <label>Which sounds most like you?<select name="segment"><option value="">Choose (optional)</option><option value="adhd">My brain is busy / ADHD</option><option value="founder">Founder or freelancer</option><option value="work">I manage work or a team</option><option value="student">Student</option><option value="creator">Writer or creator</option><option value="arabic">I speak Arabic and English</option><option value="other">Something else</option></select></label>
-        </div>
-        <label>Where do your ideas get lost today? <span class="small">(optional)</span><textarea name="note" rows="2" maxlength="500" placeholder="e.g. voice memos I never listen to"></textarea></label>
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn primary" type="submit">Join the list</button>
-        <p class="err" id="err" role="alert"></p>
-        <p class="ok" id="ok" role="status">You're on the list. Thank you! One small favor: reply to the welcome email and tell us where your ideas get lost. Every reply is read by the person building this.</p>
-        <p class="small">We store your email and answers only to contact you about Save That Thought. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="ar.html" lang="ar">العربية</a></nav>
-    © 2026 Save That Thought.
-  </footer>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Save That Thought: say it messy, find it sorted</title>
+<meta name="description" content="Voice notes that file themselves. Say what is on your mind and Save That Thought writes it up, puts it in the right folder and sets the reminder. iPhone and Mac."><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://abdulrahmanmousa.github.io/save-that-thought-site/"><link rel="alternate" hreflang="en" href="https://abdulrahmanmousa.github.io/save-that-thought-site/"><link rel="alternate" hreflang="ar" href="https://abdulrahmanmousa.github.io/save-that-thought-site/ar/">
+<meta property="og:title" content="Save That Thought: say it messy, find it sorted"><meta property="og:description" content="Voice notes that file themselves. Say what is on your mind and Save That Thought writes it up, puts it in the right folder and sets the reminder. iPhone and Mac."><meta property="og:image" content="https://abdulrahmanmousa.github.io/save-that-thought-site/img/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="img/v2/icon.png"><link rel="stylesheet" href="style.css"></head><body><header class="nav" id="nav"><div class="wrap">
+<a class="logo" href="./"><img src="img/v2/icon.png" alt="" width="32" height="32"><span>Save That Thought</span></a>
+<nav class="nav-links" id="links" aria-label="Main"><a href="./#features">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a><a href="support.html">Support</a></nav>
+<div class="nav-end"><a class="lang" href="ar/" hreflang="ar" lang="ar">العربية</a><a class="btn btn-primary btn-sm" href="download.html#join" data-cta="cta_waitlist">Get early access</a>
+<button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<span class="pill"><b>New</b>iPhone app now in App Review</span>
+<h1 id="headline">Say it messy.<br>Find it sorted.</h1>
+<p class="sub" id="lede">Tap once and say what's on your mind. Save That Thought writes it up cleanly, files it in the right folder and sets the reminder you mentioned. No typing, no organizing.</p>
+<div class="hero-ctas"><a class="btn btn-primary" href="download.html#join" data-cta="cta_waitlist">Get early access</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+<p class="hero-note">Free to start · iPhone first, Mac coming soon · No ads, ever</p></div>
+<div class="stage"><div class="mac"><img src="img/v2/mac_editor.webp" alt="Save That Thought on Mac" fetchpriority="high"></div>
+<div class="phone"><img src="img/v2/talk_filed.webp" alt="A spoken thought filed on iPhone" width="600" height="1304" fetchpriority="high"></div></div>
+<div class="stage-floor"></div>
+<div class="wrap"><div class="chips"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice or typing</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Your own folders</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Widgets</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></svg>Siri shortcut</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>English & Arabic</span></div></div>
 </div>
-<script src="site.js" defer></script>
-</body>
-</html>
+
+<section id="how"><div class="wrap"><div class="sec-head"><span class="eyebrow">How it works</span><h2>Three seconds from thought to sorted.</h2><p class="sub">Capture is the easy part. Sorting is where ideas usually die, so the app does it for you.</p></div><div class="steps"><div class="step reveal"><div class="n">1</div><h3>Tap, or use your shortcut</h3><p>Open it from the app, a widget, Control Center, the share sheet or a Siri shortcut you set up. On Mac, press your keyboard shortcut from any app.</p></div><div class="step reveal"><div class="n">2</div><h3>Say it the way you think</h3><p>Ramble, restart, say “um”. It writes a clean version with the to-dos as a checklist and catches “tomorrow at 9”.</p></div><div class="step reveal"><div class="n">3</div><h3>Find it where it belongs</h3><p>It lands in the right folder with a reminder set. Not right? Move it once and it learns how you file.</p></div></div></div></section>
+
+<section id="features" style="padding-top:40px"><div class="wrap"><div class="feature reveal"><div><span class="eyebrow">Talk</span><h2>Talk like you think. Read it like you wrote it.</h2><p class="sub">Speak naturally, for as long as you need. The app turns a messy ramble into a short, clean note and keeps the meaning.</p><ul class="ticks"><li>Works with on-device dictation on iPhone</li><li>Lists become checklists automatically</li><li>Edit the text any time, nothing is locked</li></ul></div><div class="media g1"><div class="phone"><img src="img/v2/talk_listen.webp" alt="Listening screen with a live transcript" loading="lazy" width="600" height="1304"></div></div></div><div class="feature flip reveal"><div><span class="eyebrow">Filed</span><h2>It lands in the right folder. On its own.</h2><p class="sub">Work › Product launch, Personal › Groceries, wherever it belongs. Filing uses the folders you already made, and learns from every correction.</p><ul class="ticks"><li>Uses your own folders and categories</li><li>Learns from the notes you move</li><li>Everything unsure waits in your Inbox</li></ul></div><div class="media g3"><div class="mac solo"><img src="img/v2/mac_filed.webp" alt="Mac capture overlay showing a note filed to Work, Product launch" loading="lazy"></div></div></div><div class="feature reveal"><div><span class="eyebrow">Today & Calendar</span><h2>Say “tomorrow at 9”. Get a reminder at 9.</h2><p class="sub">Dates and times you mention become reminders. Today shows what is due and what slipped, and the calendar shows the rest of the month.</p><ul class="ticks"><li>Reminders from what you said</li><li>Today view with overdue items</li><li>Priorities: low, medium, high</li></ul></div><div class="media g2"><div class="two"><div class="phone"><img src="img/v2/today.webp" alt="Today list with overdue reminders" loading="lazy" width="600" height="1304"></div><div class="phone"><img src="img/v2/calendar.webp" alt="Month calendar with due items" loading="lazy" width="600" height="1304"></div></div></div></div><div class="feature flip reveal"><div><span class="eyebrow">Never lose a word</span><h2>Your original words are always kept.</h2><p class="sub">The clean note is what you read. Your exact words stay right underneath it, and you can restore them in one tap.</p><ul class="ticks"><li>Original transcript saved with every note</li><li>One tap to restore it</li><li>Markdown editing on Mac</li></ul></div><div class="media g4"><div class="mac solo"><img src="img/v2/crop_original.webp" alt="A note on Mac with its original words kept underneath" loading="lazy"></div></div></div><div class="feature reveal"><div><span class="eyebrow">Habits</span><h2>Small habits, next to your to-dos.</h2><p class="sub">Drink water, read 20 minutes, meditate. Check them off on Today, from a widget or on your Mac, and see your streaks.</p><ul class="ticks"><li>Daily and weekly habits</li><li>Counts like “5 of 8 glasses”</li><li>Streaks and a monthly view</li></ul></div><div class="media g2"><div class="mac solo"><img src="img/v2/crop_habits.webp" alt="Habits on Mac with streaks and a monthly view" loading="lazy"></div></div></div><div class="feature flip reveal"><div><span class="eyebrow">Arabic & English</span><h2>Made for Arabic too. Not translated later.</h2><p class="sub">The whole app works in Arabic, right to left: the interface, dictation and filing. Or in English. You choose.</p><ul class="ticks"><li>Full right-to-left interface</li><li>Arabic dictation and filing</li><li>Arabic widgets and Mac app</li></ul></div><div class="media g1"><div class="two"><div class="phone"><img src="img/v2/ar_home.webp" alt="The app in Arabic" loading="lazy" width="600" height="1304"></div><div class="phone"><img src="img/v2/ar_folder.webp" alt="An Arabic folder" loading="lazy" width="600" height="1304"></div></div></div></div></div></section>
+
+<section class="tint"><div class="wrap"><div class="sec-head"><span class="eyebrow">And the details</span><h2>Everything a thought needs.</h2></div><div class="grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Widgets</h3><p>Talk or type from your Home Screen and see Today at a glance.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></svg></div><h3>Shortcuts & Control Center</h3><p>Start a capture from Control Center or a Siri shortcut you set up.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div><h3>Share sheet</h3><p>Send text or a link from any app straight to your Inbox.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Search</h3><p>Find any thought by a word you remember.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg></div><h3>Checklists</h3><p>Lists you say become tick-able checklists.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><h3>Priorities</h3><p>Mark what matters. It shows on Today and in folders.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Import from TickTick</h3><p>Paste a TickTick CSV, a Markdown checklist or any list.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Backup & restore</h3><p>Save a full copy of everything and bring it back any time.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></div><h3>Mac keyboard shortcut</h3><p>Capture from any app on your Mac without switching windows.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><h3>Dark & light</h3><p>Looks right at midnight and at noon.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div><h3>Learns how you file</h3><p>Move a note once and it files the next one better.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Sync when you sign in</h3><p>Your notes follow you between iPhone and Mac.</p></div></div></div></section>
+
+<section id="platforms"><div class="wrap"><div class="sec-head"><span class="eyebrow">Everywhere you think</span><h2>iPhone first. Then everywhere.</h2><p class="sub">Join the list for the platforms you use and we will tell you the day each one is ready.</p></div><div class="platforms"><div class="plat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>iPhone</h3><span class="status soon">In App Review</span><p>Voice capture, widgets, Control Center and Siri shortcuts.</p><a class="btn btn-ghost btn-sm" href="download.html#join" data-cta="cta_waitlist">Join the list</a></div><div class="plat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><h3>Mac</h3><span class="status soon">Coming soon</span><p>A native Mac app with a keyboard shortcut, Markdown editor and calendar.</p><a class="btn btn-ghost btn-sm" href="download.html#join" data-cta="cta_waitlist">Join the list</a></div><div class="plat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3>Web</h3><span class="status ">Planned</span><p>Your notes in any browser, synced with your iPhone and Mac.</p><a class="btn btn-ghost btn-sm" href="download.html#join" data-cta="cta_waitlist">Join the list</a></div><div class="plat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M8 9a4 4 0 0 1 8 0M8 5l1.5 2M16 5l-1.5 2M3 11v5M21 11v5"/></svg><h3>Android</h3><span class="status ">Tell us</span><p>Not started yet. Join the list so we know you want it.</p><a class="btn btn-ghost btn-sm" href="download.html#join" data-cta="cta_waitlist">Join the list</a></div></div></div></section>
+
+<section class="band"><div class="wrap"><div class="sec-head"><span class="eyebrow">Privacy</span><h2>Your thoughts are yours.</h2><p class="sub">A notes app only works if you trust it with everything. So the rules are simple.</p></div><div class="privacy-grid"><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>No ads, no data selling</h3><p>We do not sell your data, show ads or track you across apps.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Notes stay on your phone</h3><p>They sync to our cloud only when you sign in, and only you can read them.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>AI only with your permission</h3><p>Filing runs only after you allow it, through model hosts that do not keep your text to train models.</p></div><div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></div><h3>Delete everything, any time</h3><p>Delete your account in Settings and your cloud data is gone.</p></div></div></div></section>
+
+<section id="pricing"><div class="wrap"><div class="sec-head"><span class="eyebrow">Pricing</span><h2>Free to start. Pro when it becomes a habit.</h2><p class="sub">Pro launches soon. Join the list to get the founding price.</p></div><div class="plans">
+<div class="plan"><h3>Free</h3><div class="price">$0</div><p class="muted">Everything you need to capture and stay organized.</p><ul class="ticks"><li>Unlimited voice and typed notes</li><li>On-device dictation</li><li>50 auto-filed notes a month</li><li>Folders, reminders, habits, widgets</li></ul><a class="btn btn-ghost" href="download.html#join" data-cta="cta_waitlist">Get early access</a></div>
+<div class="plan pro"><span class="badge">Founding price: $29.99 first year</span><h3>Pro</h3><div class="price">$39.99 <small>/ year</small></div><p class="muted">or $5.99 a month. For people who capture every day.</p><ul class="ticks"><li>Up to 3,000 auto-filed notes a month</li><li>Everything in Free</li><li>Support an independent app, no ads, ever</li><li>Founding members keep their price for year one</li></ul><a class="btn btn-brand" href="download.html#join" data-cta="cta_waitlist">Reserve the founding price</a></div></div>
+<p class="fine"><a href="pricing.html">Compare plans →</a></p></div></section>
+
+<section class="tint"><div class="wrap"><div class="sec-head"><span class="eyebrow">Questions</span><h2>Good questions.</h2></div><div class="faq"><details><summary>Is it free?</summary><p>Yes. The free plan includes unlimited notes, on-device dictation, folders, reminders and habits, plus 50 notes a month filed automatically. Pro raises that to 3,000 a month.</p></details><details><summary>When can I download it?</summary><p>The iPhone app is in App Review now. Join the list and we will email you the day it is live. The Mac app follows soon after.</p></details><details><summary>Which languages does it support?</summary><p>English and Arabic, including a full right-to-left interface and Arabic dictation.</p></details><details><summary>Is there a web version or Android app?</summary><p>A web version is planned so you can reach your notes from any browser. Android is not started yet. Choose it on the list so we can count you.</p></details><details><summary>Can I bring my notes from another app?</summary><p>Yes. Paste a TickTick CSV export, a Markdown checklist or any plain list, and each item lands in your Inbox.</p></details><details><summary>What happens to my voice?</summary><p>On iPhone, dictation runs through Apple’s speech recognition. The app keeps the text, not a recording.</p></details><details><summary>Can I use it without the AI?</summary><p>Yes. Without AI permission your thoughts simply stay in your Inbox and you file them yourself. Nothing is sent for filing.</p></details></div></div></section>
+
+<section id="join"><div class="wrap"><div class="cta reveal"><div><h2>Stop losing the good ones.</h2><p class="sub">Join the early-access list. We'll email you when your platform is ready and hold the founding price for you. Nothing else.</p></div><form class="wl" id="form" novalidate>
+<label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com" dir="ltr"></label>
+<div class="row"><label>I want it on<select name="interest"><option value="iphone">iPhone</option><option value="beta">iPhone beta (TestFlight)</option><option value="mac">Mac</option><option value="web">Web</option><option value="android">Android</option></select></label><label>Which sounds most like you?<select name="segment"><option value="">Choose (optional)</option><option value="adhd">My brain is busy / ADHD</option><option value="founder">Founder or freelancer</option><option value="work">I manage work or a team</option><option value="student">Student</option><option value="creator">Writer or creator</option><option value="arabic">I speak Arabic and English</option><option value="other">Something else</option></select></label></div>
+<label>Anything you want it to do? (optional)<textarea name="note" rows="2" maxlength="500"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-brand" type="submit">Join the list</button>
+<p class="msg ok" id="ok" role="status">You're on the list. Check your inbox at launch.</p><p class="msg err" id="err" role="alert"></p>
+<p class="formnote">One email at launch, one when your platform is ready. Unsubscribe any time.</p></form></div></div></section>
+</main><footer class="site"><div class="wrap"><div class="foot">
+<div><a class="logo" href="./"><img src="img/v2/icon.png" alt="" width="32" height="32"><span>Save That Thought</span></a><p class="blurb">Voice notes that file themselves. Made by an independent developer.</p></div><div><h4>Product</h4><a href="./#features">Features</a><a href="pricing.html">Pricing</a><a href="download.html">Download</a></div><div><h4>Support</h4><a href="support.html">Help & contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><div><h4>Language</h4><a href="./">English</a><a href="ar/">العربية</a></div></div>
+<div class="legal"><span>© 2026 Save That Thought</span><a href="support.html">Help & contact</a></div></div></footer><script src="site.js"></script></body></html>

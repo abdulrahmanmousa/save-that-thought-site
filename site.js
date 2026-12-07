@@ -1,6 +1,24 @@
 // Landing page: headline experiment, privacy-safe page counts, and the waitlist form.
 // Counts go to our own endpoint and carry no identifiers, no cookies and no IP storage.
 (function () {
+  var nav = document.getElementById('nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    var menu = document.getElementById('menu');
+    if (menu) menu.addEventListener('click', function () {
+      var open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
+  }
+  var rev = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rev.forEach(function (el) { io.observe(el); });
+  } else rev.forEach(function (el) { el.classList.add('in'); });
+
   var ENDPOINT = 'https://nqvyshoatatriuushwcp.supabase.co/functions/v1/waitlist';
   var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
   var params = new URLSearchParams(location.search);
@@ -16,9 +34,9 @@
       c: { h: 'Stop typing notes.<br>Just say them.', l: "Typing a to-do takes a minute. Saying it takes three seconds. Save That Thought writes it up, puts it in the right folder and sets the reminder, in English or Arabic." },
     },
     ar: {
-      a: { h: 'قولها زي ما تيجي.<br>تلاقيها مترتبة.', l: 'دوسة واحدة وقول اللي في دماغك. التطبيق بيكتبها نضيفة، ويحطها في الفولدر الصح، ويظبط التذكير اللي قلته. من غير كتابة ولا ترتيب.' },
-      b: { h: 'فضفض بصوتك.<br>وهي تترتب لوحدها.', l: 'للدماغ اللي مليانة أفكار بتضيع بين الشغل والمشاوير. اتكلم براحتك، والفكرة تتكتب وتتحط في مكانها وتظهر في مهام النهارده في معادها.' },
-      c: { h: 'بطّل تكتب نوتس.<br>قولها وخلاص.', l: 'كتابة مهمة بتاخد دقيقة. قولها بياخد تلات ثواني. التطبيق يكتبها ويحطها في الفولدر الصح ويظبط التذكير، بالعربي أو الإنجليزي.' },
+      a: { h: 'قلها كما تأتي.<br>تجدها مرتّبة.', l: 'اضغط مرة وقل ما في بالك. يكتبها التطبيق بشكل نظيف، ويضعها في المجلد الصحيح، ويضبط التذكير الذي ذكرته. بلا كتابة ولا ترتيب.' },
+      b: { h: 'فضفض بصوتك.<br>وهي تترتب وحدها.', l: 'للأفكار التي تضيع بين العمل والمشاوير. تكلم براحتك، فتُكتب الفكرة وتوضع في مكانها وتظهر في مهام اليوم في موعدها.' },
+      c: { h: 'توقف عن كتابة الملاحظات.<br>قلها فقط.', l: 'كتابة مهمة تأخذ دقيقة، وقولها يأخذ ثلاث ثوانٍ. يكتبها التطبيق ويضعها في المجلد الصحيح ويضبط التذكير، بالعربية أو الإنجليزية.' },
     },
   };
   var variant = params.get('v');
