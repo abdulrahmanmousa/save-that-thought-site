@@ -5,6 +5,8 @@ import os, html
 
 APP_STORE_URL = ''  # e.g. 'https://apps.apple.com/app/id0000000000'
 WEB_APP_URL = 'https://abdulrahmanmousa.github.io/save-that-thought-site/app/'
+# The notarized Mac DMG, attached to this repo's latest GitHub release.
+MAC_DMG_URL = 'https://github.com/abdulrahmanmousa/save-that-thought-site/releases/latest/download/SaveThatThought.dmg'
 SUPPORT_EMAIL = 'abdomousa20102011@gmail.com'
 
 def ic(path, extra=''):
@@ -42,11 +44,11 @@ T = {
   dir='ltr', other='ar', other_label='العربية', prefix='', home='./', img='img/v2/', root='',
   title='Save That Thought: say it messy, find it sorted',
   desc='Voice notes that file themselves. Say what is on your mind and Save That Thought writes it up, puts it in the right folder and sets the reminder. iPhone and Mac.',
-  nav=['Features','Pricing','Download','Web app','Support'], web_btn='Open the web app', cta='Get early access', cta_store='Download on the App Store',
+  nav=['Features','Pricing','Download','Web app','Support'], web_btn='Open the web app', mac_btn='Download for Mac', cta='Get early access', cta_store='Download on the App Store',
   pill_tag='New', pill='iPhone app now in App Review',
   h1='Say it messy.<br>Find it sorted.',
   lede="Tap once and say what's on your mind. Save That Thought writes it up cleanly, files it in the right folder and sets the reminder you mentioned. No typing, no organizing.",
-  see='See how it works', note='Free to start · iPhone first, Mac coming soon · No ads, ever',
+  see='See how it works', note='Free to start · Mac and web available now · No ads, ever',
   chips=[('mic','Voice or typing'),('folder','Your own folders'),('bell','Reminders'),('widget','Widgets'),('cmd','Siri shortcut'),('globe','English & Arabic')],
   how_eyebrow='How it works', how_h='Three seconds from thought to sorted.', how_sub='Capture is the easy part. Sorting is where ideas usually die, so the app does it for you.',
   steps=[('Tap, or use your shortcut','Open it from the app, a widget, Control Center, the share sheet or a Siri shortcut you set up. On Mac, press your keyboard shortcut from any app.'),
@@ -73,7 +75,7 @@ T = {
         ('globe','Sync when you sign in','Your notes follow you between iPhone and Mac.')],
   plat_eyebrow='Everywhere you think', plat_h='iPhone first. Then everywhere.', plat_sub='Join the list for the platforms you use and we will tell you the day each one is ready.',
   plats=[('phone','iPhone','In App Review','Voice capture, widgets, Control Center and Siri shortcuts.','soon'),
-         ('laptop','Mac','Coming soon','A native Mac app with a keyboard shortcut, Markdown editor and calendar.','soon'),
+         ('laptop','Mac','Download now','A native Mac app with a keyboard shortcut, Markdown editor and calendar. macOS 14 or later.','soon'),
          ('globe','Web','Open now','Your notes in any browser. Talk or type, and sign in to sync with your iPhone.','soon'),
          ('android','Android','Tell us','Not started yet. Join the list so we know you want it.','')],
   plat_btn='Join the list',
@@ -90,7 +92,7 @@ T = {
   free_btn='Get early access', pro_btn='Reserve the founding price', price_more='Compare plans',
   faq_eyebrow='Questions', faq_h='Good questions.',
   faq=[('Is it free?','Yes. The free plan includes unlimited notes, on-device dictation, folders, reminders and habits, plus 50 notes a month filed automatically. Pro raises that to 3,000 a month.'),
-       ('When can I download it?','The iPhone app is in App Review now. Join the list and we will email you the day it is live. The Mac app follows soon after.'),
+       ('When can I download it?','The Mac app is ready to download now, and the web app is open. The iPhone app is in App Review: join the list and we will email you the day it is live.'),
        ('Which languages does it support?','English and Arabic, including a full right-to-left interface and Arabic dictation.'),
        ('Is there a web version or Android app?','A web version is planned so you can reach your notes from any browser. Android is not started yet. Choose it on the list so we can count you.'),
        ('Can I bring my notes from another app?','Yes. Paste a TickTick CSV export, a Markdown checklist or any plain list, and each item lands in your Inbox.'),
@@ -112,17 +114,17 @@ T = {
           ('How do I cancel?','Subscriptions are handled by Apple. Cancel any time in Settings → your name → Subscriptions.'),
           ('What counts as an auto-filed note?','Each thought the app writes up and files for you. Notes you file yourself do not count.'),
           ('Is there a student or regional price?','Prices are set per App Store country, and local prices may be lower. Tell us on the list if price is what holds you back.')],
-  dl_title='Download · Save That Thought', dl_h='Get Save That Thought.', dl_sub='The iPhone app is in App Review. Join the list for any platform and you will hear from us the day it is ready.',
+  dl_title='Download · Save That Thought', dl_h='Get Save That Thought.', dl_sub='The Mac and web apps are ready now. The iPhone app is in App Review: join the list and you will hear from us the day it is ready.',
 ),
 'ar': dict(
   dir='rtl', other='en', other_label='English', prefix='ar/', home='./', img='../img/v2/', root='../',
   title='احفظ الفكرة: قلها كما تأتي، وتجدها مرتّبة',
   desc='ملاحظات صوتية ترتّب نفسها. قل ما في بالك، فيكتبه التطبيق بوضوح ويضعه في المجلد الصحيح ويضبط التذكير. للآيفون والماك.',
-  nav=['المزايا','الأسعار','التحميل','تطبيق الويب','الدعم'], web_btn='افتح تطبيق الويب', cta='احصل على وصول مبكر', cta_store='حمّله من App Store',
+  nav=['المزايا','الأسعار','التحميل','تطبيق الويب','الدعم'], web_btn='افتح تطبيق الويب', mac_btn='حمّله للماك', cta='احصل على وصول مبكر', cta_store='حمّله من App Store',
   pill_tag='جديد', pill='تطبيق الآيفون قيد مراجعة Apple الآن',
   h1='قلها كما تأتي.<br>تجدها مرتّبة.',
   lede='اضغط مرة وقل ما في بالك. يكتبها التطبيق بشكل نظيف، ويضعها في المجلد الصحيح، ويضبط التذكير الذي ذكرته. بلا كتابة ولا ترتيب.',
-  see='شاهد كيف يعمل', note='ابدأ مجانًا · الآيفون أولًا والماك قريبًا · بلا إعلانات أبدًا',
+  see='شاهد كيف يعمل', note='ابدأ مجانًا · الماك والويب متاحان الآن · بلا إعلانات أبدًا',
   chips=[('mic','بالصوت أو الكتابة'),('folder','مجلداتك أنت'),('bell','تذكيرات'),('widget','ودجت'),('cmd','اختصار Siri'),('globe','عربي وإنجليزي')],
   how_eyebrow='كيف يعمل', how_h='ثلاث ثوانٍ من الفكرة إلى الترتيب.', how_sub='التسجيل هو الجزء السهل. الترتيب هو ما تضيع عنده الأفكار عادةً، لذلك يتولاه التطبيق عنك.',
   steps=[('اضغط، أو استخدم اختصارك','افتحه من التطبيق أو الودجت أو مركز التحكم أو قائمة المشاركة أو اختصار Siri تضبطه. وعلى الماك اضغط اختصار لوحة المفاتيح من أي تطبيق.'),
@@ -149,7 +151,7 @@ T = {
         ('globe','مزامنة عند تسجيل الدخول','ملاحظاتك معك بين الآيفون والماك.')],
   plat_eyebrow='أينما تفكر', plat_h='الآيفون أولًا. ثم كل مكان.', plat_sub='انضم للقائمة واختر أجهزتك، وسنخبرك يوم يجهز كل منها.',
   plats=[('phone','آيفون','قيد المراجعة','تسجيل بالصوت، ودجت، مركز التحكم واختصارات Siri.','soon'),
-         ('laptop','ماك','قريبًا','تطبيق ماك أصلي باختصار لوحة مفاتيح ومحرر Markdown وتقويم.','soon'),
+         ('laptop','ماك','متاح الآن','تطبيق ماك أصلي باختصار لوحة مفاتيح ومحرر Markdown وتقويم. macOS 14 أو أحدث.','soon'),
          ('globe','الويب','متاح الآن','ملاحظاتك في أي متصفح. تحدّث أو اكتب، وسجّل الدخول لتتزامن مع الآيفون.','soon'),
          ('android','أندرويد','أخبرنا','لم نبدأ بعد. انضم للقائمة لنعرف أنك تريده.','')],
   plat_btn='انضم للقائمة',
@@ -166,7 +168,7 @@ T = {
   free_btn='احصل على وصول مبكر', pro_btn='احجز سعر المؤسسين', price_more='قارن الباقات',
   faq_eyebrow='أسئلة', faq_h='أسئلة مهمة.',
   faq=[('هل هو مجاني؟','نعم. الباقة المجانية فيها ملاحظات بلا حد وإملاء على الجهاز ومجلدات وتذكيرات وعادات، و٥٠ ملاحظة شهريًا تُرتّب تلقائيًا. Pro يرفعها إلى ٣٬٠٠٠ شهريًا.'),
-       ('متى أستطيع تحميله؟','تطبيق الآيفون قيد مراجعة Apple الآن. انضم للقائمة وسنراسلك يوم إطلاقه. ويتبعه تطبيق الماك قريبًا.'),
+       ('متى أستطيع تحميله؟','تطبيق الماك جاهز للتحميل الآن، وتطبيق الويب متاح. تطبيق الآيفون قيد مراجعة Apple: انضم للقائمة وسنراسلك يوم إطلاقه.'),
        ('ما اللغات المدعومة؟','العربية والإنجليزية، مع واجهة كاملة من اليمين لليسار وإملاء بالعربية.'),
        ('هل توجد نسخة ويب أو أندرويد؟','نخطط لنسخة ويب لتصل لملاحظاتك من أي متصفح. أندرويد لم يبدأ بعد، اختره في القائمة لنحسبك.'),
        ('هل أستطيع نقل ملاحظاتي من تطبيق آخر؟','نعم. الصق ملف CSV من TickTick أو قائمة Markdown أو أي قائمة عادية، وكل عنصر يصل إلى الوارد.'),
@@ -188,7 +190,7 @@ T = {
           ('كيف ألغي الاشتراك؟','الاشتراكات تديرها Apple. ألغِ في أي وقت من الإعدادات ← اسمك ← الاشتراكات.'),
           ('ما المقصود بالملاحظة المرتّبة تلقائيًا؟','كل فكرة يكتبها التطبيق ويرتّبها لك. الملاحظات التي ترتّبها بنفسك لا تُحسب.'),
           ('هل يوجد سعر محلي؟','الأسعار تُحدد لكل دولة في App Store وقد تكون أقل محليًا. أخبرنا في القائمة إن كان السعر ما يمنعك.')],
-  dl_title='التحميل · احفظ الفكرة', dl_h='احصل على احفظ الفكرة.', dl_sub='تطبيق الآيفون قيد مراجعة Apple. انضم للقائمة لأي جهاز وسنراسلك يوم يجهز.',
+  dl_title='التحميل · احفظ الفكرة', dl_h='احصل على احفظ الفكرة.', dl_sub='تطبيقا الماك والويب جاهزان الآن. تطبيق الآيفون قيد مراجعة Apple: انضم للقائمة وسنراسلك يوم يجهز.',
 )}
 
 # Which screenshot goes in each feature panel, per language.
@@ -206,6 +208,8 @@ def media(m, L):
 def plat_btn(L, k, join='download.html#join'):
     if k == 'globe':
         return f'<a class="btn btn-primary btn-sm" href="{WEB_APP_URL}" data-cta="cta_webapp">{L["web_btn"]}</a>'
+    if MAC_DMG_URL and k == 'laptop':
+        return f'<a class="btn btn-primary btn-sm" href="{MAC_DMG_URL}" data-cta="cta_mac_dmg">{L["mac_btn"]}</a>'
     if APP_STORE_URL and k == 'phone':
         return f'<a class="btn btn-primary btn-sm" href="{APP_STORE_URL}" data-cta="cta_store">{L["cta_store"]}</a>'
     return f'<a class="btn btn-ghost btn-sm" href="{join}" data-cta="cta_waitlist">{L["plat_btn"]}</a>'
